@@ -1,6 +1,6 @@
 # @interop/ecdsa-signature Changelog
 
-## 2.1.0 - TBD
+## 2.1.0 - 2026-12-13
 
 ### Changed
 
