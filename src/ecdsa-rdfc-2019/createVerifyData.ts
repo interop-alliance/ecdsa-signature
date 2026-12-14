@@ -1,8 +1,8 @@
 /*!
  * Copyright (c) 2023-2024 Digital Bazaar, Inc. All rights reserved.
  */
+import { concatBytes } from '@noble/hashes/utils.js'
 import { sha } from '../core/sha.js'
-import { concat } from '../core/concat.js'
 import { getHashAlgorithm } from '../core/hashAlgorithm.js'
 
 /**
@@ -57,7 +57,7 @@ export async function createVerifyData({
       .then((c14nDocument: string) => sha({ algorithm, string: c14nDocument }))
   ])
   // concatenate hash of c14n proof options and hash of c14n document
-  return concat(proofHash, docHash)
+  return concatBytes(proofHash, docHash)
 }
 
 async function _canonizeProof(

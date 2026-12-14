@@ -1,28 +1,44 @@
 # @interop/ecdsa-signature Changelog
 
+## 2.1.0 - TBD
+
+### Changed
+
+- Hash with `sha256digest()` and `sha384digest()` from
+  `@interop/data-integrity-proof`, replacing the local Node.js and browser SHA
+  files and the `browser` field mapping. This adds React Native support.
+- Concatenate hashes with `concatBytes()` from `@noble/hashes`, replacing the
+  local `concat()` helper.
+- Move `@interop/data-integrity-proof` from `devDependencies` to `dependencies`.
+
 ## 2.0.10 - 2026-10-12
 
 ### Fixed
+
 - Fix lockfile.
 
 ## 2.0.9 - 2026-10-12
 
 ### Changed
+
 - Update to latest di core 8.9.0.
 
 ## 2.0.8 - 2026-09-25
 
 ### Changed
+
 - Update to latest `@interop/data-integrity-core@8.8.0`.
 
 ## 2.0.7 - 2026-09-05
 
 ### Changed
+
 - Update to latest `@interop/ecdsa-multikey` and document loader dep.
 
 ## 2.0.6 - 2026-08-18
 
 ### Changed
+
 - Update to latest `@interop/data-integrity-core@8.7.1`.
 
 ## 2.0.5 - 2026-07-17

@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2022-2024 Digital Bazaar, Inc. All rights reserved.
  */
-import crypto from 'node:crypto'
+import { sha256digest, sha384digest } from '@interop/data-integrity-proof'
 
 /**
  * Hashes a string of data using SHA-256 or SHA-384.
@@ -19,6 +19,7 @@ export async function sha({
   algorithm: string
   string: string
 }): Promise<Uint8Array> {
-  algorithm = algorithm === 'SHA-256' ? 'sha256' : 'sha384'
-  return new Uint8Array(crypto.createHash(algorithm).update(string).digest())
+  return algorithm === 'SHA-256'
+    ? sha256digest({ string })
+    : sha384digest({ string })
 }

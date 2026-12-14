@@ -1,8 +1,8 @@
 /*!
  * Copyright (c) 2024 Digital Bazaar, Inc. All rights reserved.
  */
+import { concatBytes } from '@noble/hashes/utils.js'
 import { sha } from '../core/sha.js'
-import { concat } from '../core/concat.js'
 import { getHashAlgorithm } from '../core/hashAlgorithm.js'
 import type { IProofDescription } from '@interop/data-integrity-core'
 
@@ -119,6 +119,6 @@ export function createVerifyDataFn(
         .then(jcs => sha({ algorithm, string: jcs }))
     ])
 
-    return concat(proofHash, docHash)
+    return concatBytes(proofHash, docHash)
   }
 }
